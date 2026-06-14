@@ -1,0 +1,45 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ==================== IDE / Editor ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ==================== Raw data files (keep only UoC_pca_9full.mat) ====================
+datasets/*.mat
+datasets/*.npy
+!datasets/UoC_pca_9full.mat
+
+# ==================== Docs / Assets ====================
+doc/
+
+# ==================== MATLAB scripts ====================
+matlab/
+
+# ==================== Results & Checkpoints ====================
+results/
+
+# ==================== Test scripts ====================
+test/
+
+# ==================== Root-level CSV files ====================
+/*.csv
+
+# ==================== Specific files ====================
+re_visualization_optimized.py
+
+# ==================== Environment ====================
+.env
+venv/
+.venv/

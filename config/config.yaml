@@ -1,0 +1,93 @@
+
+# ********************************************      PART 1     ******************************************************* #
+#configure feature path
+data_root: &d_r ./datasets
+
+UAV_data_ft: !join [*d_r, rwUAVdata_zc_10_20mm_9C_7200.mat]
+UoC_data_ft: !join [*d_r, UoC_pca_9full.mat]
+
+on_dataset: &o_d UoC_data_ft
+#----------------------------------------------------------------------------------------------------------------------#
+use_UAV_feature: False
+use_UAV_feature_for_structure: False
+
+use_UoC_feature: True
+use_UoC_feature_for_structure: True
+# *********************************************    PART 1 END    ***************************************************** #
+
+                                                        #
+                                                        #
+                                                        #
+                                                        #
+                                                        #
+                                                        #
+
+# ********************************************      PART 2     ******************************************************* #
+# train data percent
+# [0->100%, 1->90%, 2->80%, 3->70%, 4->60%, 5->50%, 6->40%, 7->30%, 8->20%, 9->10%, 10->9%, 11->8%, 12->7%, 13->6% ,
+# 14->5%, 15->4%, , 16->3%, 17->2%, 18->1%, 19->0.9%, 20->0.8%, 21->0.7%, 22->0.6%, 23->0.5%, 24->0.4%, 25->0.3%, 26->0.2%, 27->0.1%]
+train_data_percent: 3
+#----------------------------------------------------------------------------------------------------------------------#
+# use the way of constructing H, use_self_attention_varW & use_self_attention_varH, at least use one of them
+use_self_attention_varW: True
+use_self_attention_varH: False
+center_att_hid: 64
+HADHG_activate: False
+
+use_label_hypertensor: True # Is true whenever (varW or varH) is true, else default false
+use_nei_hypertensor: False
+
+use_G_label_propagation_residual: False  # Only useful when use_label_hypertensor is True
+
+dynamic_label_propagation: True
+
+# Use residual in or not
+use_residual: False
+use_KNN_construct_H: True
+use_eps_construct_H: True
+eps: 1.2 # only useful when use_eps_construct_H is chosen
+#----------------------------------------------------------------------------------------------------------------------#
+
+# Visualization and save visual data
+save_visual_data: False
+visualization: False # Visualize or not
+parts: "all"  # Choose "all" or "only_test" or “only_train” the select the part to visualize.
+use_condition_plot: False  # Whether to plot conditional data or not, if True then plot all data with conditional data colored
+condition_num: 3 # Choose condition number, for FW_UAV data, condition range(0 - 9); for RW_UAV condition range(0 - 4); for ntu2012_ft condition range(0 - 66),only useful when use_condition_plot==True
+plot_conditional_HyperGroup: False  #  # whether to color subgraph with different colors, only useful when use_condition_plot == True and use_HyperGroup == True
+# *********************************************    PART 2 END    ***************************************************** #
+
+                                                        #
+                                                        #
+                                                        #
+                                                        #
+                                                        #
+                                                        #
+
+# ********************************************      PART 3     ******************************************************* #
+#Hypergraph
+graph_type: &g_t hypergraph
+K_neigs: [10]  # ------------------------------- change me _________________________________________________#
+m_prob: 1.0
+is_probH: False
+#----------------------------------------------------------------------------------------------------------------------#
+#Result
+# configure result path
+# **** please must modify the result_root before first running ****
+result_root: &r_r ./results
+result_sub_folder: !join [*r_r, !concat [ *g_t, _, *o_d ]]
+ckpt_folder: !join [*r_r, ckpt]
+#----------------------------------------------------------------------------------------------------------------------#
+#Train
+max_epoch: 500
+# the same as GNNs' hidden layer
+n_hid: 64  # ------------------------------- change me _________________________________________________#
+lr: 0.001  #  0.001
+milestones: [100]
+gamma: 0.9
+drop_out: 0.1
+print_freq: 1
+weight_decay: 0.001
+decay_step: 100
+decay_rate: 0.1
+# *********************************************    PART 3 END    ***************************************************** #
